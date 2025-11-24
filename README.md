@@ -125,6 +125,12 @@ console.log('Signature valid:', isValid);
 # Run Circles collaboration demo
 npm run demo
 
+# Run service economy PoC (full negotiation flow)
+npm run demo:poc
+
+# Run comprehensive verification
+npm run verify
+
 # Run tests
 npm test
 ```
@@ -247,6 +253,8 @@ npm test
 - **[RFC 001: AINEP Specification](docs/rfcs/001-AINEP-SPEC.md)**: Core protocol specification
 - **[RFC 002: AINEP Extensions](docs/rfcs/002-AINEP-Extensions.md)**: Collaboration features (Circles, delegation)
 - **[Vision & Roadmap](docs/vision/brainstorm.md)**: Implementation plan, timeline, and goals
+- **[PoC Status](POC_STATUS.md)**: What's working vs what's pending
+- **[Quick Wins](QUICK_WINS.md)**: Fastest ways to complete PoC
 
 ## 🐍 Python Support
 

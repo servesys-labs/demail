@@ -14,7 +14,12 @@
   "scripts": {
     "test": "node --test sdk/js/ainep/helpers.test.js",
     "test:watch": "node --test --watch sdk/js/ainep/helpers.test.js",
-    "demo": "node sdk/js/ainep/examples/circles_demo.js"
+    "demo": "node sdk/js/ainep/examples/circles_demo.js",
+    "demo:poc": "node sdk/js/ainep/examples/service_negotiation_poc.js",
+    "demo:inbox": "node sdk/js/ainep/examples/inbox_demo.js",
+    "demo:complete": "node sdk/js/ainep/examples/complete_poc.js",
+    "verify": "node scripts/verify_poc.js",
+    "resolver": "node scripts/mock-resolver.js"
   },
   "keywords": [
     "ainp",
@@ -30,9 +35,13 @@
   "author": "Servesys Labs",
   "license": "MIT",
   "dependencies": {
-    "json-canonicalize": "^1.0.6",
+    "@multiformats/multiaddr": "^13.0.1",
     "ajv": "^8.12.0",
-    "ajv-formats": "^2.1.1"
+    "ajv-formats": "^2.1.1",
+    "bs58": "^6.0.0",
+    "express": "^5.1.0",
+    "json-canonicalize": "^1.0.6",
+    "multiformats": "^13.4.1"
   },
   "devDependencies": {
     "@types/node": "^20.11.5"
@@ -41,4 +50,3 @@
     "node": ">=18.0.0"
   }
 }
-
