@@ -148,10 +148,10 @@ Test with AINP broker if available.
 - ✅ Incentive structures (splits, escrow)
 
 **What We Cannot Demonstrate Yet:**
-- ❌ Human-readable alias resolution
-- ❌ Semantic discovery/routing
-- ❌ Inbox management
-- ❌ Integration with AINP broker
+- ❌ Semantic discovery/routing (requires AINP broker)
+- ❌ Integration with AINP broker (requires AINP running)
+- ❌ Embedding generation (requires OpenAI/HuggingFace API)
+- ❌ Web UI (requires frontend development)
 
 ## 🎬 Demo Script
 

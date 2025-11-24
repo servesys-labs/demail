@@ -277,10 +277,12 @@ python auto_action_extraction.py
 - [x] Test suite
 
 ### Phase 0.2 (Next)
-- [ ] Alias resolution service (`https://demail.ai/resolve/{alias}`)
-- [ ] Inbox management with semantic filtering
+- [x] Alias resolution service (mock resolver: `scripts/mock-resolver.js`) ✅
+- [x] Inbox management (`sdk/js/ainep/inbox.js`) ✅
+- [x] DID generation (`sdk/js/ainep/did-helpers.js`) ✅
 - [ ] Auto-response rules
 - [ ] Discovery integration with AINP
+- [ ] AINP broker integration
 
 ### Phase 1.0 (MVP - Q2 2026)
 - [ ] Full negotiation engine

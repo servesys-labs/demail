@@ -20,14 +20,19 @@
 
 ## ⚠️ What's Pending for Complete PoC
 
-### High Priority
-1. **DID Generation** - Proper `did:key:z...` from Ed25519 keys (30 min)
-2. **Mock Alias Resolver** - Simple HTTP server for `user@demail.ai` → DID (1 hour)
-3. **In-Memory Inbox** - Basic message storage and filtering (2 hours)
+### High Priority ✅ COMPLETE
+1. ✅ **DID Generation** - Proper `did:key:z...` from Ed25519 keys - **DONE** (`sdk/js/ainep/did-helpers.js`)
+2. ✅ **Mock Alias Resolver** - Simple HTTP server for `user@demail.ai` → DID - **DONE** (`scripts/mock-resolver.js`)
+3. ✅ **In-Memory Inbox** - Basic message storage and filtering - **DONE** (`sdk/js/ainep/inbox.js`)
 
-### Medium Priority
-4. **AINP Broker Integration** - Connect to AINP for routing (2 hours)
-5. **Discovery Integration** - Semantic capability queries (varies)
+### Medium Priority (Still Pending)
+4. **AINP Broker Integration** - Connect to AINP for routing (requires AINP broker running)
+5. **Discovery Integration** - Semantic capability queries (requires AINP discovery service)
+6. **Embedding Generation** - Generate embeddings for semantic routing (requires OpenAI/HuggingFace API)
+
+### Low Priority (Nice to Have)
+7. **CBOR Encoding** - Binary encoding support for performance
+8. **Web/Mobile Client** - User interface for managing aliases and inbox
 
 ## 🚀 How to Verify Everything Works
 
@@ -52,12 +57,26 @@ npm run demo
 ## 📊 Current Status
 
 **Protocol Implementation**: ✅ Complete
-**Core Functionality**: ✅ Working
+**Core Functionality**: ✅ Complete
+**DID Generation**: ✅ Complete (`sdk/js/ainep/did-helpers.js`)
+**Alias Resolution**: ✅ Complete (mock resolver: `scripts/mock-resolver.js`)
+**Inbox Management**: ✅ Complete (`sdk/js/ainep/inbox.js`)
 **Integration**: ⚠️ Pending (requires AINP broker)
 **User Experience**: ⚠️ Pending (needs UI/client)
 
 ## 🎯 Next Steps
 
-See [QUICK_WINS.md](QUICK_WINS.md) for fastest path to complete PoC (~5.5 hours).
+### Completed ✅
+- ✅ DID Generation (30 min) - **DONE**
+- ✅ Mock Alias Resolver (1 hour) - **DONE**
+- ✅ In-Memory Inbox (2 hours) - **DONE**
+
+### Remaining
+- ⚠️ AINP Broker Integration - Connect to AINP for routing
+- ⚠️ Discovery Integration - Semantic capability queries
+- ⚠️ Embedding Generation - For semantic routing
+- ⚠️ Web UI - User-facing interface
+
+See [COMPLETE_POC.md](COMPLETE_POC.md) for details on completed PoC features.
 
 See [POC_STATUS.md](POC_STATUS.md) for detailed status of all features.
