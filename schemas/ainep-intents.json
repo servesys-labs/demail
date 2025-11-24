@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://demail.ai/schemas/ainep/intents-v1.json",
+  "title": "AINEP Intents (payload only)",
+  "oneOf": [
+    { "$ref": "#/$defs/composeEmail" },
+    { "$ref": "#/$defs/requestService" },
+    { "$ref": "#/$defs/offer" },
+    { "$ref": "#/$defs/counter" },
+    { "$ref": "#/$defs/confirm" },
+    { "$ref": "#/$defs/cancel" },
+    { "$ref": "#/$defs/settle" },
+    { "$ref": "#/$defs/circleInvite" },
+    { "$ref": "#/$defs/circleAccept" },
+    { "$ref": "#/$defs/shareIntent" },
+    { "$ref": "#/$defs/forwardThread" },
+    { "$ref": "#/$defs/requestMeeting" },
+    { "$ref": "#/$defs/incentiveSplit" },
+    { "$ref": "#/$defs/invoice" }
+  ],
+  "$defs": {
+    "money": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "amount"],
+      "properties": {
+        "currency": { "type": "string", "minLength": 3, "maxLength": 6 },
+        "amount": { "type": "number", "minimum": 0 }
+      }
+    },
+    "split": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["party", "percent"],
+      "properties": {
+        "party": { "type": "string" },
+        "percent": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "incentives": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "postage": { "$ref": "#/$defs/money" },
+        "escrow": { "$ref": "#/$defs/money" },
+        "splits": { "type": "array", "items": { "$ref": "#/$defs/split" }, "maxItems": 8 },
+        "penalties": { "type": "string" },
+        "bonuses": { "type": "string" }
+      }
+    },
+    "attachment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "media_type", "size"],
+      "properties": {
+        "id": { "type": "string" },
+        "media_type": { "type": "string" },
+        "size": { "type": "integer", "minimum": 0 },
+        "uri": { "type": "string" },
+        "ipfs_cid": { "type": "string" },
+        "digest": { "type": "string" }
+      }
+    },
+    "temporalEmbedding": {
+      "type": "string",
+      "description": "base64-encoded Float32[] embedding for time-related similarity"
+    },
+    "composeEmail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "subject", "body"],
+      "properties": {
+        "@type": { "const": "ainep:ComposeEmail" },
+        "subject": { "type": "string", "maxLength": 200 },
+        "body": { "type": "string", "maxLength": 20000 },
+        "in_reply_to": { "type": "string" },
+        "attachments": { "type": "array", "items": { "$ref": "#/$defs/attachment" }, "maxItems": 16 }
+      }
+    },
+    "requestService": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "title", "category"],
+      "properties": {
+        "@type": { "const": "ainep:RequestService" },
+        "title": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "category": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "address": { "type": "string" },
+            "lat": { "type": "number" },
+            "lon": { "type": "number" }
+          }
+        },
+        "service_window": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "earliest_start": { "type": "string", "format": "date-time" },
+            "latest_end": { "type": "string", "format": "date-time" },
+            "timezone": { "type": "string" }
+          }
+        },
+        "budget": { "$ref": "#/$defs/money" },
+        "sla": {
+          "type": "object",
+          "properties": {
+            "eta_minutes": { "type": "integer", "minimum": 0 },
+            "warranty_days": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "constraints": {
+          "type": "object",
+          "properties": {
+            "licensed": { "type": "boolean" },
+            "insured": { "type": "boolean" },
+            "bonded": { "type": "boolean" }
+          }
+        },
+        "incentives": { "$ref": "#/$defs/incentives" },
+        "metadata": { "type": "object" }
+      }
+    },
+    "offer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "quote", "eta_minutes"],
+      "properties": {
+        "@type": { "const": "ainep:Offer" },
+        "in_reply_to": { "type": "string" },
+        "quote": { "$ref": "#/$defs/money" },
+        "eta_minutes": { "type": "integer", "minimum": 0 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "valid_until": { "type": "string", "format": "date-time" },
+        "terms": { "type": "string", "maxLength": 4000 },
+        "capabilities": { "type": "array", "items": { "type": "string" }, "maxItems": 32 }
+      }
+    },
+    "counter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "in_reply_to"],
+      "properties": {
+        "@type": { "const": "ainep:Counter" },
+        "in_reply_to": { "type": "string" },
+        "quote": { "$ref": "#/$defs/money" },
+        "eta_minutes": { "type": "integer", "minimum": 0 },
+        "message": { "type": "string", "maxLength": 2000 }
+      }
+    },
+    "confirm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "in_reply_to"],
+      "properties": {
+        "@type": { "const": "ainep:Confirm" },
+        "in_reply_to": { "type": "string" },
+        "escrow_required": { "type": "boolean" },
+        "escrow_ref": { "type": "string" },
+        "scheduled_start": { "type": "string", "format": "date-time" }
+      }
+    },
+    "cancel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "reason"],
+      "properties": {
+        "@type": { "const": "ainep:Cancel" },
+        "reason": { "type": "string", "maxLength": 500 },
+        "code": { "type": "string", "enum": ["SENDER_CANCELLED", "PROVIDER_CANCELLED", "TIMEOUT", "DUPLICATE", "OTHER"] },
+        "in_reply_to": { "type": "string" }
+      }
+    },
+    "settle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "action"],
+      "properties": {
+        "@type": { "const": "ainep:Settle" },
+        "action": { "type": "string", "enum": ["RELEASE", "REFUND", "PARTIAL"] },
+        "amount": { "$ref": "#/$defs/money" },
+        "memo": { "type": "string", "maxLength": 1000 },
+        "evidence": { "type": "array", "items": { "$ref": "#/$defs/attachment" }, "maxItems": 8 },
+        "in_reply_to": { "type": "string" }
+      }
+    },
+    "circleInvite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "circle_id", "invitee"],
+      "properties": {
+        "@type": { "const": "ainep:CircleInvite" },
+        "circle_id": { "type": "string" },
+        "invitee": { "type": "string", "description": "alias or DID" },
+        "role": { "type": "string", "enum": ["viewer", "editor", "admin"], "default": "viewer" },
+        "message": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "circleAccept": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "circle_id"],
+      "properties": {
+        "@type": { "const": "ainep:CircleAccept" },
+        "circle_id": { "type": "string" }
+      }
+    },
+    "shareIntent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "circle_id", "original_msg_id"],
+      "properties": {
+        "@type": { "const": "ainep:ShareIntent" },
+        "circle_id": { "type": "string" },
+        "original_msg_id": { "type": "string" },
+        "permissions": { "type": "string", "enum": ["comment", "edit", "view"], "default": "view" },
+        "note": { "type": "string", "maxLength": 1000 }
+      }
+    },
+    "forwardThread": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "thread_id", "to"],
+      "properties": {
+        "@type": { "const": "ainep:ForwardThread" },
+        "thread_id": { "type": "string" },
+        "to": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "delegate_to_did": { "type": "string" },
+        "policy": { "type": "string", "maxLength": 2000 }
+      }
+    },
+    "requestMeeting": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "subject", "participants"],
+      "properties": {
+        "@type": { "const": "ainep:RequestMeeting" },
+        "subject": { "type": "string", "maxLength": 200 },
+        "participants": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+        "proposed_slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "start": { "type": "string", "format": "date-time" },
+              "end": { "type": "string", "format": "date-time" },
+              "timezone": { "type": "string" }
+            }
+          },
+          "maxItems": 12
+        },
+        "location": { "type": "string" },
+        "virtual": { "type": "boolean" },
+        "temporal_embedding": { "$ref": "#/$defs/temporalEmbedding" }
+      }
+    },
+    "incentiveSplit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "ref_msg_id", "splits"],
+      "properties": {
+        "@type": { "const": "ainep:IncentiveSplit" },
+        "ref_msg_id": { "type": "string" },
+        "splits": { "type": "array", "items": { "$ref": "#/$defs/split" }, "minItems": 1, "maxItems": 8 }
+      }
+    },
+    "invoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["@type", "items", "total"],
+      "properties": {
+        "@type": { "const": "ainep:Invoice" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["description", "quantity", "unit_price"],
+            "properties": {
+              "description": { "type": "string", "maxLength": 200 },
+              "quantity": { "type": "number", "minimum": 0 },
+              "unit_price": { "$ref": "#/$defs/money" }
+            }
+          },
+          "maxItems": 50
+        },
+        "total": { "$ref": "#/$defs/money" },
+        "due_date": { "type": "string", "format": "date-time" },
+        "geo": { "type": "string", "description": "freeform area description for local discovery" }
+      }
+    }
+  }
+}

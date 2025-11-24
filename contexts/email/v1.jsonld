@@ -1,0 +1,118 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "ainep": "https://demail.ai/terms/ainep#",
+    "schema": "https://schema.org/",
+
+    "@vocab": "https://demail.ai/terms/ainep#",
+
+    "ComposeEmail": "ainep:ComposeEmail",
+    "RequestService": "ainep:RequestService",
+    "Offer": "ainep:Offer",
+    "Counter": "ainep:Counter",
+    "Confirm": "ainep:Confirm",
+    "Cancel": "ainep:Cancel",
+    "Settle": "ainep:Settle",
+    "CircleInvite": "ainep:CircleInvite",
+    "CircleAccept": "ainep:CircleAccept",
+    "ShareIntent": "ainep:ShareIntent",
+    "ForwardThread": "ainep:ForwardThread",
+    "RequestMeeting": "ainep:RequestMeeting",
+    "IncentiveSplit": "ainep:IncentiveSplit",
+    "Invoice": "ainep:Invoice",
+
+    "subject": "ainep:subject",
+    "body": "ainep:body",
+    "in_reply_to": "ainep:inReplyTo",
+
+    "title": "ainep:title",
+    "description": "ainep:description",
+    "category": "ainep:category",
+    "location": {
+      "@id": "ainep:location",
+      "@context": {
+        "address": "schema:streetAddress",
+        "lat": "schema:latitude",
+        "lon": "schema:longitude"
+      }
+    },
+    "service_window": {
+      "@id": "ainep:serviceWindow",
+      "@context": {
+        "earliest_start": "ainep:earliestStart",
+        "latest_end": "ainep:latestEnd",
+        "timezone": "ainep:timezone"
+      }
+    },
+    "budget": {
+      "@id": "ainep:budget",
+      "@context": {
+        "currency": "schema:priceCurrency",
+        "amount": "schema:price"
+      }
+    },
+    "quote": {
+      "@id": "ainep:quote",
+      "@context": {
+        "currency": "schema:priceCurrency",
+        "amount": "schema:price"
+      }
+    },
+    "eta_minutes": "ainep:etaMinutes",
+    "valid_until": "ainep:validUntil",
+    "terms": "ainep:terms",
+    "permissions": "ainep:permissions",
+    "circle_id": "ainep:circleId",
+    "original_msg_id": "ainep:originalMsgId",
+    "delegate_to_did": "ainep:delegateToDid",
+    "policy": "ainep:policy",
+    "participants": "ainep:participants",
+    "proposed_slots": {
+      "@id": "ainep:proposedSlots",
+      "@context": {
+        "start": "ainep:start",
+        "end": "ainep:end",
+        "timezone": "ainep:timezone"
+      }
+    },
+    "temporal_embedding": "ainep:temporalEmbedding",
+
+    "incentives": {
+      "@id": "ainep:incentives",
+      "@context": {
+        "postage": "ainep:postage",
+        "escrow": "ainep:escrow",
+        "splits": "ainep:splits",
+        "penalties": "ainep:penalties",
+        "bonuses": "ainep:bonuses",
+        "party": "ainep:party",
+        "percent": "ainep:percent",
+        "currency": "schema:priceCurrency",
+        "amount": "schema:price"
+      }
+    },
+
+    "attachments": {
+      "@id": "ainep:attachments",
+      "@context": {
+        "id": "schema:identifier",
+        "media_type": "schema:encodingFormat",
+        "size": "schema:contentSize",
+        "uri": "schema:contentUrl",
+        "ipfs_cid": "ainep:ipfsCid",
+        "digest": "ainep:digest"
+      }
+    },
+
+    "action": "ainep:action",
+    "memo": "ainep:memo",
+    "evidence": "ainep:evidence",
+    "scheduled_start": "ainep:scheduledStart",
+    "escrow_required": "ainep:escrowRequired",
+    "escrow_ref": "ainep:escrowRef",
+
+    "licensed": "ainep:licensed",
+    "insured": "ainep:insured",
+    "bonded": "ainep:bonded"
+  }
+}

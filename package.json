@@ -1,0 +1,44 @@
+{
+  "name": "@demail/ainep",
+  "version": "0.1.0",
+  "description": "AI-Native Email Protocol (AINEP) - Email extension for AINP",
+  "main": "sdk/js/ainep/helpers.js",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/servesys-labs/demail.git"
+  },
+  "homepage": "https://github.com/servesys-labs/demail#readme",
+  "bugs": {
+    "url": "https://github.com/servesys-labs/demail/issues"
+  },
+  "scripts": {
+    "test": "node --test sdk/js/ainep/helpers.test.js",
+    "test:watch": "node --test --watch sdk/js/ainep/helpers.test.js",
+    "demo": "node sdk/js/ainep/examples/circles_demo.js"
+  },
+  "keywords": [
+    "ainp",
+    "ainep",
+    "email",
+    "protocol",
+    "ai-agents",
+    "decentralized",
+    "demail",
+    "semantic-routing",
+    "dids"
+  ],
+  "author": "Servesys Labs",
+  "license": "MIT",
+  "dependencies": {
+    "json-canonicalize": "^1.0.6",
+    "ajv": "^8.12.0",
+    "ajv-formats": "^2.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+
